@@ -1,7 +1,9 @@
 package com.vincenzomartorelli.corsojava;
 
+import java.sql.DriverManager;
 import java.util.*;
 import java.time.*;
+import java.sql.*;
 //import com.vincenzomartorelli.utilityjava;
 /**
  *
@@ -15,16 +17,22 @@ public class Corsojava {
     
     public static void main(String[] args) {
         
-        // chiediamo all'utente di inserire la data di nascita
+        
+        //etaPersona();
+        //stampaScontrino();
+        esempiConnessioneMysql();
+        
+        //FATTO - 1. creare un metodo nuovo dopo dentro mettiamo tutto ciò che concerne java e mysql
+        //FATTO - 2. lo chiamiamo nel main
+        //FATTO - 3. commetiamo momentaneamente stampaScontrino
+    }
+    public static void etaPersona(){
+            // chiediamo all'utente di inserire la data di nascita
         System.out.println("Inserisci la tua data di nascita (gg/mm/aaaa)");
         String datanascita = scan.nextLine();
         
         Integer etaPersona = Utility.calcolaEta(datanascita);
         System.out.println("Eta': " + etaPersona + " anni");
-        
-        stampaScontrino();
-        
-        
     }
     
     public static void stampaScontrino(){
@@ -78,6 +86,89 @@ public class Corsojava {
         if(sconto != 0){
                 System.out.println("totale scontato: " + totale_scontato + " euro");
         }
+        
+        ////2a di 2 - OPERAZIONI-STRUTTURE CONDIZIONALI
+        
+        switch(indirizzo){ //5
+            case "3":
+                //faccio qualcosa
+                qta = qta * 3;
+                break;
+            case "5":
+                //altro
+                qta = qta + 5;
+                break;
+            default:
+                //questo equivale all'else del if
+                qta = 0;
+                break;
+        }
+        
+        //ARRAY (o Vettori)
+        String[] mele = {"Mela Rossa", "Mela Gialla", "Mela Verde"}; 
+        //String m = mele[1];
+        //System.out.println("quale mela ? " + m);
+        
+        int[] elenco_qta = {5, 9, 34, 90};
+        
+        //CICLI - FOR
+        for(int i = 0; i < mele.length; i++){
+            
+            if(i != mele.length - 1) System.out.println(mele[i]);
+        }
+        
+        //CICLO WHILE
+        int q = 0;
+        int somma = 0;
+        while(q < elenco_qta.length){
+            
+            System.out.println(elenco_qta[q]);
+            somma += elenco_qta[q];
+            q++;
+        }
+        double media = somma / elenco_qta.length;
+        
+        System.out.println("somma: " + somma);
+        System.out.println("media: " + media);
+        
+        
     }
-      
+    
+    public static void esempiConnessioneMysql(){
+        
+        //ESEGUIBILE DI JAVA - jar
+        
+        //CONNESSIONE AL DATABASE MYSQL DA JAVA => JDBC (java database connectivity)
+        
+        //Utility util = new Utility();       //instanza di classe
+        
+        Connection conn = null;
+        
+        try{
+            conn = DriverManager.getConnection(Utility.urlJDBC, Utility.user, Utility.pwd);
+            System.out.println("Connessione a mysql ok!");
+        }
+        catch(SQLException ex){
+            System.err.println("Errore di connessione mysql: " + ex.getMessage());
+        }
+        
+        //SELECT o READ
+        String selectUtenti = "select * from utenti where attivo = 1 and canc = 0";
+        try{
+            PreparedStatement ps = conn.prepareStatement(selectUtenti);
+            ResultSet resultUtenti =  ps.executeQuery();
+            
+            while(resultUtenti.next()){
+                int id_utente = resultUtenti.getInt("id_utente");
+                System.out.println("id_utente: " + id_utente);
+                
+                //esercizio 2
+                //stampare a video anche le altre colonne della tabella utenti ad eccezione di password e canc
+                //extra. personalizzazione della stampa a video
+            }
+        }
+        catch(Exception e){
+            System.err.println("Errore di select utenti mysql: " + e.getMessage());
+        }
+    }
 }
