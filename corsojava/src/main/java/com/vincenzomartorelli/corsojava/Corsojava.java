@@ -14,13 +14,16 @@ import java.sql.*;
 public class Corsojava {
 
     public static Scanner scan = new Scanner(System.in);
+   
     
     public static void main(String[] args) {
         
+        Utility.connessioneMySql();
         
         //etaPersona();
         //stampaScontrino();
-        esempiConnessioneMysql();
+        //esempiConnessioneMysql();
+        inserisciUtenti();
         
         //FATTO - 1. creare un metodo nuovo dopo dentro mettiamo tutto ciò che concerne java e mysql
         //FATTO - 2. lo chiamiamo nel main
@@ -142,33 +145,108 @@ public class Corsojava {
         
         //Utility util = new Utility();       //instanza di classe
         
-        Connection conn = null;
         
-        try{
-            conn = DriverManager.getConnection(Utility.urlJDBC, Utility.user, Utility.pwd);
-            System.out.println("Connessione a mysql ok!");
-        }
-        catch(SQLException ex){
-            System.err.println("Errore di connessione mysql: " + ex.getMessage());
-        }
         
         //SELECT o READ
         String selectUtenti = "select * from utenti where attivo = 1 and canc = 0";
         try{
-            PreparedStatement ps = conn.prepareStatement(selectUtenti);
+            PreparedStatement ps = Utility.conn.prepareStatement(selectUtenti);
             ResultSet resultUtenti =  ps.executeQuery();
             
             while(resultUtenti.next()){
                 int id_utente = resultUtenti.getInt("id_utente");
-                System.out.println("id_utente: " + id_utente);
+                String user = resultUtenti.getString("username");
+                String email = resultUtenti.getString("email");
+                String cell = resultUtenti.getString("cellulare");
+                System.out.println("id_utente: " + id_utente + " Username: " + user + " E-Mail: " + email + " Cellulare: " + cell);
                 
                 //esercizio 2
                 //stampare a video anche le altre colonne della tabella utenti ad eccezione di password e canc
                 //extra. personalizzazione della stampa a video
             }
+            
+            Utility.conn.close();
         }
         catch(Exception e){
             System.err.println("Errore di select utenti mysql: " + e.getMessage());
         }
+    }
+    
+    public static void inserisciUtenti(){
+        //1. chiedere tutti i dati all'utente esterno (sono 4)
+        //2 controlliamo che siano inseriti bene, e che email abbiamo almeno @ e cellulare >=10 e password >=6
+        //3. inseriamo in mysql tabella utenti
+        //4. messaggio di successo se tutto andato bene.
+        
+        //1. 
+        System.out.println("Inserire nuovo USERNAME\n");
+        String user = scan.nextLine();
+        
+        while(user == ""){
+            System.out.println("Inserire un utente valido. ");
+            user = scan.nextLine();
+        }
+        
+        System.out.println("Inserire nuova PASSWORD di almeno 6 caratteri ");
+        String pass = scan.nextLine(); //fabio
+        
+        while(pass.length() < 6){
+            System.out.println("La password è troppo corta. Inserire almeno 6 caratteri ");
+            pass = scan.nextLine(); //fabio1
+        }
+        System.out.println("Inserire la conferma della PASSWORD ");
+        String passConf = scan.nextLine();
+        
+        while(!passConf.equals(pass)) {
+            System.out.println("Le due password devono coincidere. Riprova.. ");
+            passConf = scan.nextLine();
+        }
+        
+        System.out.println("Inserire nuova E-MAIL ");
+        String mail = scan.nextLine();
+        
+        while (!mail.contains("@")){
+            System.out.println("E-mail non corretta! (manca la @). Riprova.. ");
+            mail = scan.nextLine();
+        } 
+        while (!mail.contains(".")){
+            System.out.println("E-mail non corretta! (manca il .). Riprova.. ");
+            mail = scan.nextLine();
+        } 
+        
+        System.out.println("Inserire la conferma della E-MAIL ");
+        String mailConf = scan.nextLine();
+        
+        while (!mailConf.equals(mail)) {
+            System.out.println("Le due e-mail devono coincidere. Riprova.. ");
+            mailConf = scan.nextLine();
+        }
+                
+        System.out.println("Inserire Numero di Cellulare");
+        String cell = scan.nextLine();
+        
+        while (cell.length() <10 ){
+        
+            System.out.println("Il numero non e' completo. Inserire almeno 10 numeri");
+            cell = scan.nextLine();
+        }
+        //3.
+        String insertUtente = "INSERT INTO utenti (username, password, email, cellulare) "
+                                       + " VALUES ('"+user+"',SHA2('"+pass+"',256),'"+mail+"','"+cell+"')";
+        try{
+            PreparedStatement ps = Utility.conn.prepareStatement(insertUtente);
+            ps.executeUpdate();
+           
+            Utility.conn.close();
+        }
+        catch(Exception e){
+            System.err.println("Errore di insert utenti mysql: " + e.getMessage() + "\n" + insertUtente);
+        }
+        
+        
+        //1. creare un menu
+        //2. voce 1. visualizza utenti
+        //3. voce 2. inserisci utenti
+        //4. a secondo della voce selezionata chiamare il metodo che abbiamo già fatto.
     }
 }
