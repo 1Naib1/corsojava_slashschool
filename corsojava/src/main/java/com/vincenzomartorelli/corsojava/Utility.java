@@ -20,8 +20,7 @@ public class Utility {
     public static String urlJDBC = "jdbc:mysql://localhost:3306/corsojava";
     public static String user = "root";
     public static String pwd = "!1987Skyrim";
-    public static Connection conn = null;
-    public static String prova = "";    
+    public static Connection conn = null;    
     
     public static String formattaITA(Double valore){
         String valoreITA = String.format(Locale.ITALY, "%,.2f", valore);
