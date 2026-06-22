@@ -23,7 +23,8 @@ public class Corsojava {
         //etaPersona();
         //stampaScontrino();
         //esempiConnessioneMysql();
-        inserisciUtenti();
+        //inserisciUtenti();
+        vediMenu();
         
         //FATTO - 1. creare un metodo nuovo dopo dentro mettiamo tutto ciò che concerne java e mysql
         //FATTO - 2. lo chiamiamo nel main
@@ -243,10 +244,221 @@ public class Corsojava {
             System.err.println("Errore di insert utenti mysql: " + e.getMessage() + "\n" + insertUtente);
         }
         
+        //ESERCIZIO COSTRUZIONE GESTIONALE - TESSILE (dett: dipendenti in gruppi per clienti)
+        //1. selezioniamo un menu con le voci appropriate dalla tabella mysql con nome menu
+        //2. ogni voce padre 0 avra le sue sottovoci e creiamo ad usempio quelle per utenti.
+        //3. a secondo della voce selezionata chiamare il metodo che si andra a lanciare.
         
-        //1. creare un menu
-        //2. voce 1. visualizza utenti
-        //3. voce 2. inserisci utenti
-        //4. a secondo della voce selezionata chiamare il metodo che abbiamo già fatto.
+        
+        
     }
+    
+    public static void vediMenu (){
+        //Creazione del menu principale
+        String selectMenu = "select id_menu, voce from menu where padre = 0 and canc = 0";
+        try{
+            PreparedStatement ps = Utility.conn.prepareStatement(selectMenu);
+            ResultSet resultMenu =  ps.executeQuery();
+            
+            System.out.println("\n---MENU PRINCIPALE---\n");
+            
+            while(resultMenu.next()){
+                int id_menu = resultMenu.getInt("id_menu");
+                String voce = resultMenu.getString("voce");
+                System.out.println(id_menu + " " + voce);
+
+                
+            }
+            System.out.println("\nScegli la voce di menu...");
+            //piano A
+            int scelta = scan.nextInt();
+            scan.nextLine();
+            
+            //piano B
+            //String eta = scan.nextLine(); //"52"
+            //convertire string a intero
+            //int eta_int = Integer.parseInt(eta);
+            
+            //piano C
+            //String eta_str = scan.nextLine(); //"52"
+
+            
+            String selectSottoMenu = "select id_menu, voce, id_sottomenu from menu where padre = "+scelta+" and canc = 0";
+            
+            if(scelta == 1){
+                //gestioneUtenti;
+                
+                PreparedStatement psUtenti = Utility.conn.prepareStatement(selectSottoMenu);
+                ResultSet resultSottoMenu =  psUtenti.executeQuery();
+            
+                System.out.println("\n---GESTIONE UTENTI---\n");
+
+                while(resultSottoMenu.next()){
+                    int id_menu = resultSottoMenu.getInt("id_sottomenu");
+                    String voce = resultSottoMenu.getString("voce");
+                    System.out.println(id_menu + " " + voce);
+                }
+                //FARE - PRINT E SCAN
+                System.out.println("\nScegli la voce di menu...");
+                int sceltaSottoMenu = scan.nextInt();
+                scan.nextLine();
+
+                
+                //scleta del sottomenu e fare le operazioni
+                if(sceltaSottoMenu == 1){
+                    System.out.println("Inserisci nuovo Username \n");
+                    String username = scan.nextLine();
+
+                    System.out.println("Inserisci password \n");
+                    String password = scan.nextLine();
+
+                    System.out.println("Inserisci e-mail \n");
+                    String email = scan.nextLine();
+
+                    System.out.println("Inserisci Numero di Telefono \n");
+                    String cellulare = scan.nextLine();
+                    
+                    //SQL INSERT
+                    String insertUtente = "INSERT INTO utenti (username, password, email, cellulare) VALUES ('"+username+"','SHA2"+password+"','"+email+"','"+cellulare+"')";
+                                            
+                    System.out.println(insertUtente);
+                    
+                    PreparedStatement psInsertUtente = Utility.conn.prepareStatement(insertUtente);
+                    psInsertUtente.executeUpdate();
+                   
+                    System.out.println("Utente '" + username + "' aggiunto con successo!");
+                    
+                    
+                    
+                }
+                 if(sceltaSottoMenu == 2){
+                        
+                    System.out.println("Scegli utente da aggiornare \n");
+                    String selectVisulaizzaUtenti = "select id_utente, username from utenti where attivo = 1 and canc = 0";
+
+                    PreparedStatement psVisulaizzaUtenti = Utility.conn.prepareStatement(selectVisulaizzaUtenti);
+                    ResultSet resultVisulaizzaUtenti =  psVisulaizzaUtenti.executeQuery();
+
+                    System.out.println("\n---ELENCO UTENTI DA AGGIORNARE---\n");
+
+                    while(resultVisulaizzaUtenti.next()){
+                        int id_utente = resultVisulaizzaUtenti.getInt("id_utente");
+                        String username = resultVisulaizzaUtenti.getString("username");
+                        System.out.println(id_utente + " " + username);
+                    }
+                    //FARE - PRINT 
+
+                    int id_utenteUpdate = scan.nextInt(); //"4"
+                    scan.nextLine();
+
+                    System.out.println("Aggiorna Username \n");
+                    String usernameUpdate = scan.nextLine();
+
+                    System.out.println("Aggiorna password \n");
+                    String passwordUpdate = scan.nextLine();
+
+                    System.out.println("Aggiorna e-mail \n");
+                    String emailUpdate = scan.nextLine();
+
+                    System.out.println("Aggiorna Numero di Telefono \n");
+                    String cellulareUpdate = scan.nextLine();
+                    
+                    //SQL UPDATE
+                    String updateUtente = "UPDATE utenti "
+                                            + "SET username = '"+usernameUpdate+"', "
+                                            + "password = SHA2('"+passwordUpdate+"', 256), "
+                                            + "email = '"+emailUpdate+"', "
+                                            + "cellulare = '"+cellulareUpdate+"' "
+                                            + "WHERE id_utente = " + id_utenteUpdate;
+                    System.out.println(updateUtente);
+                    
+                    PreparedStatement psUpdateUtente = Utility.conn.prepareStatement(updateUtente);
+                    psUpdateUtente.executeUpdate();
+                   
+                    System.out.println("Utente '" + usernameUpdate + "' aggiornato con successo!");
+                }
+                 
+                 if(sceltaSottoMenu == 3){
+                        
+                    System.out.println("Visualizza di seguito tutti gli utenti \n");
+                    String selectVisulaizzaUtenti = "select id_utente, username, attivo, canc from utenti";
+
+                    PreparedStatement psVisulaizzaUtenti = Utility.conn.prepareStatement(selectVisulaizzaUtenti);
+                    ResultSet resultVisulaizzaUtenti =  psVisulaizzaUtenti.executeQuery();
+
+                    System.out.println("\n---ELENCO UTENTI---\n");
+
+                    while(resultVisulaizzaUtenti.next()){
+                        int id_utente = resultVisulaizzaUtenti.getInt("id_utente");
+                        String username = resultVisulaizzaUtenti.getString("username");
+                        int attivo = resultVisulaizzaUtenti.getInt("attivo");
+                        int canc = resultVisulaizzaUtenti.getInt("canc");
+                        System.out.println(id_utente + " " + username + " attivo: " + attivo + " canc: " + canc);
+                    }
+                    
+                }
+                 if(sceltaSottoMenu == 4){
+                        
+                    System.out.println("Visualizza di seguito gli utenti \n");
+                    String selectVisulaizzaUtenti = "select id_utente, username, canc from utenti where attivo = 1 and canc = 0";
+
+                    PreparedStatement psVisulaizzaUtenti = Utility.conn.prepareStatement(selectVisulaizzaUtenti);
+                    ResultSet resultVisulaizzaUtenti =  psVisulaizzaUtenti.executeQuery();
+
+                    System.out.println("\n---ELENCO UTENTI DA CANCELLARE---\n");
+
+                    while(resultVisulaizzaUtenti.next()){
+                        int id_utente = resultVisulaizzaUtenti.getInt("id_utente");
+                        String username = resultVisulaizzaUtenti.getString("username");
+                        System.out.println(id_utente + " " + username);
+                    }
+                    
+                    int id_utenteDelete = scan.nextInt(); //scelta untente da concelellare
+                    scan.nextLine();
+                    System.out.println("Confermi di voler cancellare l'utente selezionato? si/no \n");
+                    String sceltaDelete = scan.nextLine();
+                    if(sceltaDelete == "si"){
+                        //1. SQL UPDATE CANC = 1 per utente selezzionato
+                        //2. aggiungere a menu tabella mysql voce Recupera utente
+                        //3. fare if per il nuovo menu recupera utente. visualizzare solo gli utenti con canc = 1
+                        //4, operazione sql recuopera utente canc = 0, del utente selezionato
+                        
+                    }
+                    else if(sceltaDelete == "no"){
+                        System.out.println("hai scelto di non cancellare nessun utente.\n");
+                    }
+                    
+                }
+            }    
+               
+                
+           
+            
+            
+            if(scelta == 2){
+                //gestioneClienti
+            }
+            if(scelta == 3){
+                //gesioneDipendenti
+            }
+            if(scelta == 4){
+                //gestioneGruppi
+            }
+            if(scelta == 5){
+                //gestioneOrdini
+            }
+            if(scelta == 6){
+                //gestioneMenu
+            }
+            if(scelta == 7){
+                //esci
+            }
+            
+            Utility.conn.close();
+        }
+        catch(Exception e){
+            System.err.println("Errore di select utenti mysql: " + e.getMessage());
+        }
+    }
+    
 }
