@@ -4,6 +4,9 @@
  */
 package com.vincenzomartorelli.corsojava;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.Locale;
@@ -12,7 +15,12 @@ import java.util.Locale;
  *
  * @author Admin
  */
-public class Utility {     
+public class Utility {
+    
+    public static String urlJDBC = "jdbc:mysql://localhost:3306/corsojava";
+    public static String user = "root";
+    public static String pwd = "!1987Skyrim";
+    public static Connection conn = null;    
     
     public static String formattaITA(Double valore){
         String valoreITA = String.format(Locale.ITALY, "%,.2f", valore);
@@ -46,6 +54,16 @@ public class Utility {
         
         Integer eta = durata.getYears();
         return eta;
+    }
+    
+    public static void connessioneMySql(){
+        try{
+            conn = DriverManager.getConnection(Utility.urlJDBC, Utility.user, Utility.pwd);
+            System.out.println("Connessione a mysql ok!");
+        }
+        catch(SQLException ex){
+            System.err.println("Errore di connessione mysql: " + ex.getMessage());
+        }
     }
     
 }
