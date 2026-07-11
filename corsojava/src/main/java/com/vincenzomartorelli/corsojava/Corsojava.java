@@ -4,6 +4,7 @@ import java.sql.DriverManager;
 import java.util.*;
 import java.time.*;
 import java.sql.*;
+
 //import com.vincenzomartorelli.utilityjava;
 /**
  *
@@ -260,16 +261,21 @@ public class Corsojava {
             PreparedStatement ps = Utility.conn.prepareStatement(selectMenu);
             ResultSet resultMenu =  ps.executeQuery();
             
-            System.out.println("\n---MENU PRINCIPALE---\n");
+            System.out.print("\n");
+            System.out.println(Colori.GIALLO_DARK + "---MENU PRINCIPALE---" + Colori.RESET );
+            System.out.print("\n");
             
             while(resultMenu.next()){
                 int id_menu = resultMenu.getInt("id_menu");
                 String voce = resultMenu.getString("voce");
-                System.out.println(id_menu + " " + voce);
+                System.out.println(Colori.VERDE + id_menu + " " + voce + Colori.RESET);
 
                 
             }
-            System.out.println("\nScegli la voce di menu...");
+            
+            System.out.print("\n");
+            System.out.println(Colori.CIANO + "Scegli la voce di menu..." + Colori.RESET );
+            
             //piano A
             int scelta = scan.nextInt();
             scan.nextLine();
