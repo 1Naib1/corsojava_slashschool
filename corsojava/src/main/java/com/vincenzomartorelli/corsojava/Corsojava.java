@@ -443,6 +443,204 @@ public class Corsojava {
             
             if(scelta == 2){
                 //gestioneClienti
+                PreparedStatement psClienti = Utility.conn.prepareStatement(selectSottoMenu);
+                ResultSet resultSottoMenu =  psClienti.executeQuery();
+            
+                System.out.println("\n---GESTIONE CLIENTI---\n");
+
+                while(resultSottoMenu.next()){
+                    int id_menu = resultSottoMenu.getInt("id_sottomenu");
+                    String voce = resultSottoMenu.getString("voce");
+                    System.out.println(id_menu + " " + voce);
+                }
+                //FARE - PRINT E SCAN
+                System.out.println("\nScegli la voce di menu...");
+                int sceltaSottoMenu = scan.nextInt();
+                scan.nextLine();
+
+                
+                //scleta del sottomenu e fare le operazioni
+                if(sceltaSottoMenu == 1){
+                    System.out.println("Inserisci nuovo Cliente \n");
+                    String username = scan.nextLine();
+                    
+                    System.out.println("Inserisci Ragione Sociale \n");
+                    String ragsoc = scan.nextLine();
+                    
+                    System.out.println("Inserisci p.iva o cod fiscale \n");
+                    String piva_cf = scan.nextLine();
+
+                    System.out.println("Inserisci e-mail \n");
+                    String email = scan.nextLine();
+                    
+                    System.out.println("Inserisci indirizzo \n");
+                    String indirizzo = scan.nextLine();
+                    
+                    System.out.println("Inserisci cap \n");
+                    String cap = scan.nextLine();
+                    
+                    System.out.println("Inserisci Citta' \n");
+                    String citta = scan.nextLine();
+                    
+                    System.out.println("Inserisci provincia \n");
+                    String provincia = scan.nextLine();
+                    
+                    System.out.println("Inserisci Stato \n");
+                    String stato = scan.nextLine();
+
+                    System.out.println("Inserisci Numero di Telefono \n");
+                    String cellulare = scan.nextLine();
+                    
+                    //SQL INSERT
+                    String insertCliente = "INSERT INTO clienti (ragsoc, piva, email, indirizzo, cap, citta, provincia, stato, tel_cell)"
+                            + " VALUES ('"+ragsoc+"','"+piva_cf+"','"+email+"','"+indirizzo+"','"+cap+"','"+citta+"',"
+                            + "'"+provincia+"','"+stato+"','"+cellulare+"')";
+                    
+                                            
+                    System.out.println(insertCliente);
+                    
+                    PreparedStatement psInsertCliente = Utility.conn.prepareStatement(insertCliente);
+                    psInsertCliente.executeUpdate();
+                   
+                    System.out.println("Cliente '" + username + "' aggiunto con successo!");
+                    
+                    
+                    
+                }
+                
+                if(sceltaSottoMenu == 2){
+                        
+                    System.out.println("Scegli cliente da aggiornare \n");
+                    String selectVisulaizzaClienti = "select id_cliente, ragsoc from clienti where canc = 0";
+
+                    PreparedStatement psVisulaizzaClienti = Utility.conn.prepareStatement(selectVisulaizzaClienti);
+                    ResultSet resultVisulaizzaClienti =  psVisulaizzaClienti.executeQuery();
+
+                    System.out.println("\n---ELENCO CLIENTI DA AGGIORNARE---\n");
+
+                    while(resultVisulaizzaClienti.next()){
+                        int id_cliente = resultVisulaizzaClienti.getInt("id_cliente");
+                        String ragsoc = resultVisulaizzaClienti.getString("RagSoc");
+                        System.out.println(id_cliente + " " );
+                    }
+                    //FARE - PRINT 
+
+                    int id_clienteUpdate = scan.nextInt(); //"4"
+                    scan.nextLine();
+                    
+                    //1o passaggio
+                    //andare sul db e prendere tutti i dati del cliente che ha id_cliente = quello selezionato.
+
+                    System.out.println("Aggiorna Ragione Sociale (premi invio per non aggiornare)\n");
+                    String ragsocUpdate = scan.nextLine();
+
+                    System.out.println("Aggiorna p.IVA (premi invio per non aggiornare) \n");
+                    String pivaUpdate = scan.nextLine();
+
+                    System.out.println("Aggiorna e-mail (premi invio per non aggiornare) \n");
+                    String emailUpdate = scan.nextLine();
+                    
+                    System.out.println("Aggiorna cod Fiscale (premi invio per non aggiornare) \n");
+                    String codfiscUpdate = scan.nextLine();
+
+                    System.out.println("Aggiorna Numero di Telefono (premi invio per non aggiornare) \n");
+                    String tel_cellUpdate = scan.nextLine();
+                    
+                    System.out.println("Aggiorna indirizzo (premi invio per non aggiornare) \n");
+                    String indirizzoUpdate = scan.nextLine();
+                    
+                    System.out.println("Aggiorna cap (premi invio per non aggiornare) \n");
+                    String capUpdate = scan.nextLine();
+                    
+                    System.out.println("Aggiorna citta' (premi invio per non aggiornare) \n");
+                    String cittaUpdate = scan.nextLine();
+                    
+                    System.out.println("Aggiorna provincia (premi invio per non aggiornare) \n");
+                    String provinciaUpdate = scan.nextLine();
+                    
+                    System.out.println("Aggiorna stato (premi invio per non aggiornare) \n");
+                    String statoUpdate = scan.nextLine();
+                    
+                    
+                    //SQL UPDATE
+                    String updateCliente = "UPDATE utenti SET ";
+                    
+                    Boolean isRagsocUpdate = false;
+                    Boolean isPivaUpdate = false;
+                    Boolean isemailUpdate = false;
+                    Boolean iscodfiscUpdate = false;
+                    Boolean istel_cellUpdate = false;
+                    Boolean isindirizzoUpdate = false;
+                    Boolean iscapUpdate = false;
+                    Boolean iscittaUpdate = false;
+                    Boolean isprovinciaUpdate = false;
+                    Boolean isstatoUpdate = false;
+                    
+                    if(ragsocUpdate != "") {
+                        updateCliente += " ragscoc = '"+ragsocUpdate+"', ";
+                        isRagsocUpdate = true;
+                    }
+                    
+                    if(pivaUpdate != "") {
+                        updateCliente += " piva = '"+pivaUpdate+"', ";
+                        isPivaUpdate = true;
+                    }
+                    
+                    if(emailUpdate != "") {
+                        updateCliente += " email = '"+emailUpdate+"', ";
+                        isemailUpdate = true;
+                    }
+                    if(codfiscUpdate != "") {
+                        updateCliente += " codfisc = '"+codfiscUpdate+"', ";
+                        iscodfiscUpdate = true;
+                    }
+                    if(tel_cellUpdate != "") {
+                        updateCliente += " tel_cell = '"+tel_cellUpdate+"', ";
+                        istel_cellUpdate = true;
+                    }
+                    
+                    if(indirizzoUpdate != "") {
+                        updateCliente += " indirizzo = '"+indirizzoUpdate+"', ";
+                        isemailUpdate = true;
+                    }
+                    
+                    if(capUpdate != "") {
+                        updateCliente += " cap = '"+capUpdate+"', ";
+                        isindirizzoUpdate = true;
+                    }
+                    
+                    if(cittaUpdate != "") {
+                        updateCliente += " citta = '"+cittaUpdate+"', ";
+                        iscittaUpdate = true;
+                    }
+                    
+                    if(provinciaUpdate != "") {
+                        updateCliente += " provincia = '"+provinciaUpdate+"', ";
+                        isprovinciaUpdate = true;
+                    }
+                    
+                    if(statoUpdate != "") {
+                        updateCliente += " stato = '"+statoUpdate+"' ";
+                        isstatoUpdate = true;
+                    }
+                    
+                    updateCliente += " WHERE id_utente = " + id_clienteUpdate;
+                    
+                    //DA FARE. se tellcell = true, allora si prendere tutto il pezzo codice di telcell e si toglie la virgola finale.
+                    
+                    System.out.println(updateCliente);
+                    
+                    PreparedStatement psUpdateUtente = Utility.conn.prepareStatement(updateCliente);
+                    psUpdateUtente.executeUpdate();
+                   
+                    System.out.println("Cliente '" + ragsocUpdate + "' aggiornato con successo!");
+                }
+                
+                
+                
+                
+                
+                
             }
             if(scelta == 3){
                 //gesioneDipendenti
