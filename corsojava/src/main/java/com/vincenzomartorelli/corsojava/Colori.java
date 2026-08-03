@@ -31,5 +31,5 @@ public class Colori {
     public static final String BIANCO_BRILLANTE = "\u001B[97m";
     public static final String ARANCIONE = "\u001B[38;5;208m";
     public static final String GIALLO_DARK = "\u001B[38;5;142m";
-    public static final String GIALLO_ORO = "\u001B[38;5;178m";
+    public static final String GIALLO_ORO = "\u001B[38;5;178m"; 
 }

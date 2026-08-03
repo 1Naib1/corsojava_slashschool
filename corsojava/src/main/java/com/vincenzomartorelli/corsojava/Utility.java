@@ -30,7 +30,7 @@ public class Utility {
      public static double calcolaSconto(double prezzo, int sconto){
         double prezzo_scontato = prezzo - ((prezzo / 100) * sconto);
         return prezzo_scontato;
-    }
+    } 
      
     //calcoliamo eta prendendo dataoggi e confrontandola con datanascita passata come parametro e ritornare eta'
     public static Integer calcolaEta(String datanascita){
