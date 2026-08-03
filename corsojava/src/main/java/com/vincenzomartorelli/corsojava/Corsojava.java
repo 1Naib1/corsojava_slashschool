@@ -601,12 +601,12 @@ public class Corsojava {
                     
                     if(indirizzoUpdate != "") {
                         updateCliente += " indirizzo = '"+indirizzoUpdate+"', ";
-                        isemailUpdate = true;
+                        isindirizzoUpdate = true;
                     }
                     
                     if(capUpdate != "") {
                         updateCliente += " cap = '"+capUpdate+"', ";
-                        isindirizzoUpdate = true;
+                        iscapUpdate = true;
                     }
                     
                     if(cittaUpdate != "") {
@@ -622,6 +622,47 @@ public class Corsojava {
                     if(statoUpdate != "") {
                         updateCliente += " stato = '"+statoUpdate+"' ";
                         isstatoUpdate = true;
+                    }
+                    
+                    if(isRagsocUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
+                        
+                    if(isPivaUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
+                    }
+                    if(isemailUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
+                    }   
+                    if(iscodfiscUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
+                    }    
+                    if(istel_cellUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
+                    }
+                    if(isindirizzoUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
+                    }
+                    if(iscapUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
+                    }
+                    if(iscittaUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
+                    }
+                    if(isprovinciaUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
+                    }
+                    if(isstatoUpdate){
+                        int lunghezzaUpd = updateCliente.length();
+                        updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }
                     
                     updateCliente += " WHERE id_utente = " + id_clienteUpdate;
