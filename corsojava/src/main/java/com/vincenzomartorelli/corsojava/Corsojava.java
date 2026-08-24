@@ -22,7 +22,10 @@ public class Corsojava {
         Utility.connessioneMySql();
         
         //etaPersona();
-        //stampaScontrino();
+        System.out.println("Inserisci la qta ");
+        String qta_str = scan.nextLine();
+        double qta = Double.parseDouble(qta_str);
+        stampaScontrino(qta);
         //esempiConnessioneMysql();
         //inserisciUtenti();
         vediMenu();
@@ -40,9 +43,9 @@ public class Corsojava {
         System.out.println("Eta': " + etaPersona + " anni");
     }
     
-    public static void stampaScontrino(){
+    public static void stampaScontrino(double qta){
         
-        int qta = 3;                    //intero
+        //int qta = 3;                    //intero
         double prezzo = 49.99;          //double = intero + decimale
         Double totale = prezzo * qta;   
         String indirizzo = "via mario rossi 123/b, l'aquila italia";
@@ -257,6 +260,7 @@ public class Corsojava {
     public static void vediMenu (){
         //Creazione del menu principale
         String selectMenu = "select id_menu, voce from menu where padre = 0 and canc = 0";
+
         try{
             PreparedStatement ps = Utility.conn.prepareStatement(selectMenu);
             ResultSet resultMenu =  ps.executeQuery();
@@ -436,11 +440,6 @@ public class Corsojava {
                     
                 }
             }    
-               
-                
-           
-            
-            
             if(scelta == 2){
                 //gestioneClienti
                 PreparedStatement psClienti = Utility.conn.prepareStatement(selectSottoMenu);
@@ -624,44 +623,46 @@ public class Corsojava {
                         isstatoUpdate = true;
                     }
                     
+                    int lunghezzaUpd = 0;
+                    
                     if(isRagsocUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                         
                     if(isPivaUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }
                     if(isemailUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }   
                     if(iscodfiscUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }    
                     if(istel_cellUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }
                     if(isindirizzoUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }
                     if(iscapUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }
                     if(iscittaUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }
                     if(isprovinciaUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }
                     if(isstatoUpdate){
-                        int lunghezzaUpd = updateCliente.length();
+                        lunghezzaUpd = updateCliente.length();
                         updateCliente = updateCliente.substring(0, lunghezzaUpd - 2); //toglie la virgola
                     }
                     
@@ -675,9 +676,10 @@ public class Corsojava {
                     psUpdateUtente.executeUpdate();
                    
                     System.out.println("Cliente '" + ragsocUpdate + "' aggiornato con successo!");
+                    }
                 }
-            }
-        }    
+            }    
+        }
         catch(Exception e){
             System.err.println("Errore di select utenti mysql: " + e.getMessage());
         }
