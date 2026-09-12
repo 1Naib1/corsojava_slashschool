@@ -19,6 +19,25 @@ public class Corsojava {
     
     public static void main(String[] args) {
         
+        Cane fido = new Cane("Fido");
+        fido.mangia();      //metodo ereridato ma soprascritto
+        fido.abbaia();      //metodo proprio
+        
+        Gatto nila = new Gatto("Nila");
+        nila.miagola();     //metodo proprio
+        nila.dormi();       //metodo ereridato ma soprascritto
+        nila.mangia();      //metodo ereridato ma soprascritto 
+        
+        Cerchio cerchio = new Cerchio("arancione", 5);
+        System.out.println("Area Cerchio: " + cerchio.calcolaArea() + " cm2");
+        
+        Rettangolo rettangolo = new Rettangolo("Blu", 6, 3);
+        System.out.println("Area Rettangolo: " + rettangolo.calcolaArea() + " cm2");
+        System.out.println("Perimetro Rettangolo: " + rettangolo.perimetro() + " cm");
+        
+        
+        
+        
         Utility.connessioneMySql();
         
         //etaPersona();
@@ -684,4 +703,8 @@ public class Corsojava {
             System.err.println("Errore di select utenti mysql: " + e.getMessage());
         }
     }
+    
+    
+    
+    
 }            
